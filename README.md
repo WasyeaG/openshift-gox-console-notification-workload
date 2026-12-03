@@ -90,8 +90,3 @@ Validate and render all three environments:
 - Branch-based environment selection.
 - No duplicated pipeline implementation.
 - Clean-room workload implementation.
-
-## Legacy Compatibility
-
-The original manual workflow and gitops/values-sbx.yaml
-are temporarily retained during migration.
