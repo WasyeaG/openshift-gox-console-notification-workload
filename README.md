@@ -1,7 +1,47 @@
 # ConsoleNotification Workload
 
-Deploys environment-specific OpenShift console notification banners
-using Helm, reusable GitHub Actions workflows and Argo CD ApplicationSets.
+## Overview
+
+This repository demonstrates environment-specific OpenShift
+infrastructure configuration using Helm, reusable GitHub Actions
+workflows and Argo CD ApplicationSets.
+
+The implementation is covered by LI9INFRA-226 and builds on the
+GitOps fundamentals demonstrated in LI9INFRA-159.
+
+ConsoleNotification provides a simple and visible example of
+branch-based infrastructure delivery across OpenShift environments.
+
+The same Helm chart supports Sandbox, Staging and Production
+through environment-specific values without duplicating chart logic.
+
+## Objectives
+
+- Implement one workload Helm chart per repository.
+- Separate workload configuration from reusable automation.
+- Support branch-based environment selection.
+- Generate ApplicationSets using shared templates.
+- Validate infrastructure delivery through Argo CD.
+
+## GitOps Architecture
+
+```mermaid
+flowchart TD
+    A["ConsoleNotification Workload"]
+    B["Reusable GitHub Actions Workflows"]
+    C["Reusable ApplicationSet Template"]
+    D["Rendered ApplicationSet"]
+    E["Separate Authorized Deployment"]
+    F["Argo CD ApplicationSet Controller"]
+    G["Generated Argo CD Application"]
+    H["OpenShift ConsoleNotification"]
+
+    A --> B --> C --> D --> E --> F --> G --> H
+```
+
+The workload repository defines what is deployed.
+The shared workflows and ApplicationSet template provide
+reusable validation, rendering and cluster selection.
 
 ## Repository Structure
 
@@ -33,6 +73,13 @@ The Helm chart controls the notification name, text, banner location,
 text color, background color and optional link.
 
 ConsoleNotification is a cluster-scoped OpenShift resource.
+
+The environment-specific values control the appearance of the
+console banner while the underlying Helm templates remain unchanged.
+
+Sandbox serves as the validated reference implementation.
+Staging and Production configurations support the intended
+branch-based promotion strategy.
 
 ## GitOps Integration
 
@@ -77,10 +124,24 @@ Validate and render all three environments:
 
 ## Validation Results
 
-- Helm lint and template validated for sbx, stg and prd.
-- Reusable PR and push pipelines validated successfully.
-- Sandbox deployment previously verified in Argo CD
-  with Synced and Healthy status.
+| Validation | Result |
+|---|---|
+| Helm lint - sbx, stg, prd | Passed |
+| Helm template - sbx, stg, prd | Passed |
+| Reusable pull request workflow | Passed |
+| Reusable push workflow | Passed |
+| GOX-SBX Application synchronization | Synced |
+| GOX-SBX Application health | Healthy |
+| GOX-SBX ConsoleNotification | Verified |
+
+The Sandbox Application was verified using the sbx branch.
+
+The validated ApplicationSet is gox-sbx-console-notification
+and the generated Application is console-notification-gox-sbx.
+
+Staging and Production configurations have been rendered,
+but promotion of the current implementation and live
+deployment validation remain pending.
 
 ## Design Principles
 
@@ -90,3 +151,23 @@ Validate and render all three environments:
 - Branch-based environment selection.
 - No duplicated pipeline implementation.
 - Clean-room workload implementation.
+
+
+## Next Stage - Reusable GitOps Workflows
+
+This workload demonstrates environment-specific configuration
+without embedding reusable pipeline logic in the workload repository.
+
+The next component of the GitOps learning path explains how
+environment selection, revision resolution, validation and
+ApplicationSet rendering are centralized.
+
+- Jira: LI9INFRA-224
+- [Reusable GitOps Workflows](https://github.com/WasyeaG/openshift-gox-reusable-gitops-workflows)
+
+## GitOps Learning Path
+
+- [GitOps Foundations - NGINX Demo](https://gitlab.com/wasyea.gul/wasyea-nginx-gitops-demo)
+- [Reusable GitOps Workflows](https://github.com/WasyeaG/openshift-gox-reusable-gitops-workflows)
+- [Reusable ApplicationSet Template](https://github.com/WasyeaG/openshift-gox-applicationset-template)
+- [Cert Manager Workload](https://github.com/WasyeaG/openshift-gox-cert-manager-workload/tree/sbx)
