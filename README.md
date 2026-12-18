@@ -143,6 +143,32 @@ Staging and Production configurations have been rendered,
 but promotion of the current implementation and live
 deployment validation remain pending.
 
+
+### Historical Deployment Evidence
+
+The following screenshots were captured on July 22, 2026,
+under LI9INFRA-182 during the original ConsoleNotification
+ApplicationSet implementation, before the reusable architecture
+was refactored.
+
+#### Argo CD Application Validation
+
+The generated ConsoleNotification Application was
+successfully validated as Synced and Healthy.
+
+![Argo CD ConsoleNotification Validation](docs/images/01-argocd-console-notification-validation.png)
+
+#### OpenShift Console Validation
+
+The environment-specific notification banner was
+successfully displayed in the Sandbox OpenShift console.
+
+![OpenShift Sandbox Banner](docs/images/02-openshift-sandbox-banner.png)
+
+These screenshots demonstrate the original deployment
+results and do not represent current cluster health or
+validation of the latest repository revision.
+
 ## Design Principles
 
 - One workload Helm chart per repository.
